@@ -1,0 +1,33 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "basketball_scoresheet.html",
+      "registration.html",
+      "DEPLOYMENT_GUIDE.md",
+      "TIMER_DOCUMENTATION.md",
+      "IMPLEMENTATION_SUMMARY.md",
+      "README.md",
+      "FIREBASE_SETUP.md",
+      "firestore.rules"
+    ],
+    "rewrites": [
+      { "source": "/", "destination": "/index-premium.html" },
+      { "source": "**", "destination": "/index-premium.html" }
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(js|css)",
+        "headers": [
+          { "key": "Cache-Control", "value": "max-age=31536000" }
+        ]
+      }
+    ],
+    "redirects": [
+      { "source": "/index.html", "destination": "/index-premium.html", "type": 301 }
+    ]
+  }
+}
